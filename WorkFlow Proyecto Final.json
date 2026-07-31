@@ -1,0 +1,1005 @@
+{
+  "name": "WorkFlow Proyecto Final",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "57a10555-88a4-4eb7-98bf-a64a67309692",
+              "leftValue": "={{ $json.choices[0].message.content }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        -192
+      ],
+      "id": "308745c5-6adf-49fd-8e17-7bce3db81dd4",
+      "name": "IF Contenido Vacío - Error"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appicO9oaUtfjXYUj",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblib9KMEgpxWFY39",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Aprobado": false,
+            "Output IA (Post)": "=\n{{ $json.choices[0].message.content }}\n",
+            "Estado": "Procesado",
+            "id": "={{ $('Airtable Trigger').item.json.id }}",
+            "Idea Semilla": "={{ $('Airtable Trigger').item.json.fields['Idea Semilla'] }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Idea Semilla",
+              "displayName": "Idea Semilla",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pendiente",
+                  "value": "Pendiente"
+                },
+                {
+                  "name": "Generando",
+                  "value": "Generando"
+                },
+                {
+                  "name": "Procesado",
+                  "value": "Procesado"
+                },
+                {
+                  "name": "Aprobado",
+                  "value": "Aprobado"
+                },
+                {
+                  "name": "En revisión",
+                  "value": "En revisión"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Output IA (Post)",
+              "displayName": "Output IA (Post)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Aprobado",
+              "displayName": "Aprobado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Error Log",
+              "displayName": "Error Log",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de Creación",
+              "displayName": "Fecha de Creación",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Trigger",
+              "displayName": "Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        -16
+      ],
+      "id": "a2d3b24f-a473-454b-aa78-eb006612005e",
+      "name": "Update Record – Guardar Output IA",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "bRDWk06lQ44yekZR",
+          "name": "Airtable account - Luna Fashion"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appicO9oaUtfjXYUj",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblib9KMEgpxWFY39",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Aprobado": false,
+            "Estado": "En revisión",
+            "id": "={{ $('Airtable Trigger').item.json.id }}",
+            "Error Log": "Respuesta vacía o error en IA"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Idea Semilla",
+              "displayName": "Idea Semilla",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pendiente",
+                  "value": "Pendiente"
+                },
+                {
+                  "name": "Generando",
+                  "value": "Generando"
+                },
+                {
+                  "name": "Procesado",
+                  "value": "Procesado"
+                },
+                {
+                  "name": "Aprobado",
+                  "value": "Aprobado"
+                },
+                {
+                  "name": "En revisión",
+                  "value": "En revisión"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Output IA (Post)",
+              "displayName": "Output IA (Post)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Aprobado",
+              "displayName": "Aprobado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Error Log",
+              "displayName": "Error Log",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de Creación",
+              "displayName": "Fecha de Creación",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        -352
+      ],
+      "id": "ff46f745-cb2c-4427-b489-38746d914af4",
+      "name": "Update Record – Guardar Error Log",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "bRDWk06lQ44yekZR",
+          "name": "Airtable account - Luna Fashion"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "alarconrrhh@gmail.com",
+        "subject": "=Revisión de contenido IA - Luna Fashion  ",
+        "message": "=👗✨ Hola equipo Luna Fashion,\n\nLa IA acaba de generar una propuesta de contenido para Instagram y necesitamos su validación antes de publicarlo.\n\nAquí está el borrador: {{ $('HTTP Request - Openrouter - openai/gpt-4o-mini').item.json.choices[0].message.content }}\n\nAcción requerida:\n- Responder este correo haciendo click en el botón \"Approve\" si refleja bien nuestra voz de marca.\n- Responder este correo haciendo click en el botón \"Decline\" si creen que necesita ajustes.\n\nGracias por mantener la coherencia y el estilo único de Luna Fashion 💃👜\n\nEquipo de Automatización IA",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        -16
+      ],
+      "id": "f5874b8f-4a05-4848-8bde-69db02abe8c0",
+      "name": "HITL - Send a message",
+      "webhookId": "0e3726bf-c47a-40c1-843d-4913442485b2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "H3i6T9zgAdKbdhjX",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "48adda62-5f27-474c-b626-2c79b6924657",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        -16
+      ],
+      "id": "bd999de7-e0e2-4bc3-b60a-2fa44bcf689a",
+      "name": "IF - Approve / Decline"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appicO9oaUtfjXYUj",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblib9KMEgpxWFY39",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Aprobado": true,
+            "Estado": "Aprobado",
+            "id": "={{ $('Airtable Trigger').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Idea Semilla",
+              "displayName": "Idea Semilla",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pendiente",
+                  "value": "Pendiente"
+                },
+                {
+                  "name": "Generando",
+                  "value": "Generando"
+                },
+                {
+                  "name": "Procesado",
+                  "value": "Procesado"
+                },
+                {
+                  "name": "Aprobado",
+                  "value": "Aprobado"
+                },
+                {
+                  "name": "En revisión",
+                  "value": "En revisión"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Output IA (Post)",
+              "displayName": "Output IA (Post)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Aprobado",
+              "displayName": "Aprobado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Error Log",
+              "displayName": "Error Log",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Fecha de Creación",
+              "displayName": "Fecha de Creación",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        -208
+      ],
+      "id": "263b38ef-99d4-4e76-9563-fa697df0a683",
+      "name": "Update Record – Estado Aprobado",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "bRDWk06lQ44yekZR",
+          "name": "Airtable account - Luna Fashion"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appicO9oaUtfjXYUj",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblib9KMEgpxWFY39",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Aprobado": false,
+            "Output IA (Post)": "=En revisión",
+            "Estado": "En revisión",
+            "id": "={{ $('Airtable Trigger').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Idea Semilla",
+              "displayName": "Idea Semilla",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pendiente",
+                  "value": "Pendiente"
+                },
+                {
+                  "name": "Generando",
+                  "value": "Generando"
+                },
+                {
+                  "name": "Procesado",
+                  "value": "Procesado"
+                },
+                {
+                  "name": "Aprobado",
+                  "value": "Aprobado"
+                },
+                {
+                  "name": "En revisión",
+                  "value": "En revisión"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Output IA (Post)",
+              "displayName": "Output IA (Post)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Aprobado",
+              "displayName": "Aprobado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Error Log",
+              "displayName": "Error Log",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de Creación",
+              "displayName": "Fecha de Creación",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        96
+      ],
+      "id": "9e8e427b-160c-4ac6-ab1b-a0ccf244b905",
+      "name": "Update Record – Estado En Revisión",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "bRDWk06lQ44yekZR",
+          "name": "Airtable account - Luna Fashion"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "be849ff2-cfef-4688-9638-b9bcda32dfcd",
+              "leftValue": "={{ $json.fields.Estado }}",
+              "rightValue": "Generando",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        64,
+        48
+      ],
+      "id": "bed090e4-82f3-4332-8b52-9442357bdb9b",
+      "name": "If - Validación de Estado/ Generando"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"openai/gpt-4o-mini\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Eres un experto en marketing que genera borradores de contenido creativo para redes sociales con foto en Instagram. Usa siempre el contexto de Luna Fashion para asegurar coherencia con la marca.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify(\n        \"Identidad de marca:\\n\" + $('Airtable - Search records -Tabla RAG').all()[0].json.fields.Contenido +\n        \"\\n\\nPúblico objetivo:\\n\" + $('Airtable - Search records -Tabla RAG').all()[1].json.fields.Contenido +\n        \"\\n\\nEstilo de comunicación:\\n\" + $('Airtable - Search records -Tabla RAG').all()[2].json.fields.Contenido +\n        \"\\n\\nValores:\\n\" + $('Airtable - Search records -Tabla RAG').all()[3].json.fields.Contenido +\n        \"\\n\\nIdea semilla:\\n\" + $('Airtable Trigger').item.json.fields['Idea Semilla'] +\n        \"\\n\\nGenera un borrador atractivo para publicar en Instagram, que cumpla con el estándar de tamaño para el formato de la red social y que esté alineado con la identidad de Luna Fashion.\"\n      ) }}\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        384,
+        -416
+      ],
+      "id": "5b55e328-7b68-4191-8a55-31c88e8104cf",
+      "name": "HTTP Request - Openrouter - openai/gpt-4o-mini",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "T9tMxRjWLJSTz3xU",
+          "name": "Bearer Auth account"
+        },
+        "httpHeaderAuth": {
+          "id": "RlGoSNphPwuG8MRw",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#marketin_luna_fashion",
+          "mode": "name"
+        },
+        "text": "=🎉 Nuevo contenido aprobado para Instagram:  {{ $json.fields['Output IA (Post)'] }} Estado: Aprobado ✅",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        1712,
+        -208
+      ],
+      "id": "f4b6d930-0b79-4e25-90cd-7fd9da3e8c00",
+      "name": "Slack - Send a message",
+      "webhookId": "ba5624f8-225a-4f0e-a6c5-71d3e59fcdb9",
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appicO9oaUtfjXYUj",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl7nzlakPRQwEGAw",
+          "mode": "id"
+        },
+        "filterByFormula": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        -256
+      ],
+      "id": "37cd3bf1-0f01-49a4-85f6-f7cfdba765fd",
+      "name": "Airtable - Search records -Tabla RAG",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "bRDWk06lQ44yekZR",
+          "name": "Airtable account - Luna Fashion"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "authentication": "airtableTokenApi",
+        "baseId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "appicO9oaUtfjXYUj"
+        },
+        "tableId": {
+          "__rl": true,
+          "value": "tblib9KMEgpxWFY39",
+          "mode": "id"
+        },
+        "triggerField": "Trigger",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.airtableTrigger",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        48
+      ],
+      "id": "45b70c5b-2704-42e7-8778-8c9a0d6b71eb",
+      "name": "Airtable Trigger",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "bRDWk06lQ44yekZR",
+          "name": "Airtable account - Luna Fashion"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Slack - Send a message": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ]
+  },
+  "connections": {
+    "IF Contenido Vacío - Error": {
+      "main": [
+        [
+          {
+            "node": "Update Record – Guardar Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Record – Guardar Output IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Record – Guardar Output IA": {
+      "main": [
+        [
+          {
+            "node": "HITL - Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HITL - Send a message": {
+      "main": [
+        [
+          {
+            "node": "IF - Approve / Decline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Approve / Decline": {
+      "main": [
+        [
+          {
+            "node": "Update Record – Estado Aprobado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Record – Estado En Revisión",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Validación de Estado/ Generando": {
+      "main": [
+        [
+          {
+            "node": "Airtable - Search records -Tabla RAG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Record – Guardar Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - Openrouter - openai/gpt-4o-mini": {
+      "main": [
+        [
+          {
+            "node": "IF Contenido Vacío - Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Record – Estado Aprobado": {
+      "main": [
+        [
+          {
+            "node": "Slack - Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable - Search records -Tabla RAG": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Openrouter - openai/gpt-4o-mini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable Trigger": {
+      "main": [
+        [
+          {
+            "node": "If - Validación de Estado/ Generando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "440553c9-e77b-43c7-adf8-2b5b8f64cca1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e386cc97f2f2fb73d21be4054602e018fdfa960c3bfa9b7392013e2c7c603332"
+  },
+  "nodeGroups": [],
+  "id": "pHEInqr9cESTUWVI",
+  "tags": []
+}
